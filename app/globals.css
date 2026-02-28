@@ -10,6 +10,11 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  /* Tree / dark theme */
+  --color-primary: #2b6cee;
+  --color-background-dark: #0a0e17;
+  --color-ancestor-amber: #fbbf24;
+  --font-display: "Space Grotesk", var(--font-geist-sans);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,4 +28,29 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Tree page: glow and line effects */
+.glow-node-blue {
+  box-shadow: 0 0 40px rgba(43, 108, 238, 0.4);
+}
+.glow-node-gold {
+  box-shadow: 0 0 30px rgba(251, 191, 36, 0.3);
+}
+.tree-gradient {
+  background: radial-gradient(
+    circle at center,
+    rgba(43, 108, 238, 0.08) 0%,
+    transparent 80%
+  );
+}
+.line-glow-amber {
+  filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.4));
+}
+.line-glow-blue {
+  filter: drop-shadow(0 0 8px rgba(43, 108, 238, 0.4));
+}
+.chip-on-path {
+  @apply absolute transition-all duration-300 hover:scale-110 flex items-center justify-center;
+  cursor: pointer;
 }
